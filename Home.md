@@ -41,22 +41,29 @@ The executable Petri net is not visible in the user interface, but a change in t
 
 **Interface Places enable Petri nets in an include hierarchy to communicate:**
 * A Place may be identified as an InterfacePlace, meaning that it will be added to the Interface of the IncludeHierarchy of the Petri net in which it is defined.
-* An InterfacePlace may have one of three statuses:  
-* * Home: the InterfacePlace status in the Petri net in which its source Place is defined.     
-* * Available:  the InterfacePlace status when it exists in the Interface of Petri nets other than the home Petri net, but has not yet been added to the Petri net.  InterfacePlaces are available to Petri nets that are in the parent hierarchy of the home Petri net, and are not available to Petri nets that are in the child hierarchy of the home Petri net.  
-* * * Discuss:  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
-* * InUse:  the InterfacePlace status when it has been added to a Petri net.  In use interface places mirror the token counts of their source place. 
+
+An InterfacePlace may have one of three statuses:  
+* Home: the InterfacePlace status in the Petri net in which its source Place is defined.     
+* Available:  the InterfacePlace status when it exists in the Interface of Petri nets other than the home Petri net, but has not yet been added to the Petri net.  InterfacePlaces are available to Petri nets that are in the parent hierarchy of the home Petri net, and are not available to Petri nets that are in the child hierarchy of the home Petri net.  
+* Discuss:  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
+* InUse:  the InterfacePlace status when it has been added to a Petri net.  In use interface places mirror the token counts of their source place. 
+
 * A given interface place may exist only once for a given Petri net.
 * Unique interface place IDs are created by suffixing the ID with "-I".  
-* Example:  net "root" includes net "a" which includes net "b", which has place "P0".  "P0" is then added to the interface of net "b", which causes three interface places to be created: 
-* * "b.P0-I" with home status in net "b"
-* * "a.b.P0-I" with available status in net "a"
-* * "root.a.b.P0-I" with available status in net "root"
-* Example (continued): If "a.b.P0-I" is added as a component to the root Petri net, its name is unaffected, but its status changes to in use, and its marking will mirror the marking of place "P0" in "b".
-* Example (continued):  when the "root" net is animated, an executable Petri net is created with these components:
-* * "root.a.b.P0" is the source place corresponding to "P0" in "b"
-* * "root.a.b.P0-I" is the interface place corresponding to the in-use interface place in "root"
-* Example (continued):  a marking change to "root.a.b.P0" or to "root.a.b.P0-I" will be mirrored to the other, as well as to the source place, "P0" in "b".
+
+Example:  net "root" includes net "a" which includes net "b", which has place "P0".  "P0" is then added to the interface of net "b", which causes three interface places to be created: 
+* "b.P0-I" with home status in net "b"
+* "a.b.P0-I" with available status in net "a"
+* "root.a.b.P0-I" with available status in net "root"
+
+Example (continued): 
+* If "a.b.P0-I" is added as a component to the root Petri net, its name is unaffected, but its status changes to in use, and its marking will mirror the marking of place "P0" in "b".
+Example (continued):  When the "root" net is animated, an executable Petri net is created with these components:
+* "root.a.b.P0" is the source place corresponding to "P0" in "b"
+* "root.a.b.P0-I" is the interface place corresponding to the in-use interface place in "root"
+
+Example (continued):  a marking change to "root.a.b.P0" or to "root.a.b.P0-I" will be mirrored to the other, as well as to the source place, "P0" in "b".
+
 * InterfacePlaces will be persisted to / from the PNML documents for their corresponding Petr nets. 
 * Discuss:  should interface places have an explicit designation for input or output?
 * Discuss (future):  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("Motor Place")
@@ -80,6 +87,5 @@ The executable Petri net is not visible in the user interface, but a change in t
 * Documentation
 * Integrate and release
 
--Two weeks effort to date; 60+ additional tests. 
+* Two weeks effort to date; 60+ additional tests. 
 
-Demo:  /Users/stevedoubleday/scripts: pnrunner testLoopingHierarchy 3results.csv 100 123456
