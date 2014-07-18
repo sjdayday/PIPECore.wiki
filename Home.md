@@ -40,12 +40,12 @@ The executable Petri net is not visible in the user interface, but a change in t
 * A given component in a lower-level Petri net might have any of several view IDs at a given time, depending on the include hierarchy level at which it is animated or analyzed.  Place "P1" in the net "b" might just be "P1" if only its own Petri net is being tested, but it will be "a.b.P1" if the parent net "a" is being tested, and it will be "root.a.b.P1" if the top-level net is being tested.     
 
 **Interface Places enable Petri nets in an include hierarchy to communicate:**
-* A Place may be identified as an InterfacePlace, meaning that it will be added to the Interface of the IncludeHierarchy of the Petri net in which it is defined.
+A Place may be identified as an InterfacePlace, meaning that it will be added to the Interface of the IncludeHierarchy of the Petri net in which it is defined.
 
 An InterfacePlace may have one of three statuses:  
 * Home: the InterfacePlace status in the Petri net in which its source Place is defined.     
 * Available:  the InterfacePlace status when it exists in the Interface of Petri nets other than the home Petri net, but has not yet been added to the Petri net.  InterfacePlaces are available to Petri nets that are in the parent hierarchy of the home Petri net, and are not available to Petri nets that are in the child hierarchy of the home Petri net.  
-* Discuss:  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
+* _Discuss:_  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
 * InUse:  the InterfacePlace status when it has been added to a Petri net.  In use interface places mirror the token counts of their source place. 
 
 * A given interface place may exist only once for a given Petri net.
@@ -65,8 +65,8 @@ Example (continued):  When the "root" net is animated, an executable Petri net i
 Example (continued):  a marking change to "root.a.b.P0" or to "root.a.b.P0-I" will be mirrored to the other, as well as to the source place, "P0" in "b".
 
 * InterfacePlaces will be persisted to / from the PNML documents for their corresponding Petr nets. 
-* Discuss:  should interface places have an explicit designation for input or output?
-* Discuss (future):  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("Motor Place")
+* _Discuss:_  should interface places have an explicit designation for input or output?
+* _Discuss (future):_  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("Motor Place")
 
 **Execution independent of the user interface:**
 * PetriNetRunner class supports the execution of a petri net through the command line or through a Java program.  
