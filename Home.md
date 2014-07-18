@@ -14,30 +14,48 @@ Problem:  As Petri nets become large and complex, they become difficult to maint
 * unit tests pipe-gui: 207 tests, 56% code coverage
 
 **Separating editable from executable Petri nets:**  
-* PetriNet class is responsible for adding/modifying/deleting components in a Petri net, and persisting as PNML documents
-* ExecutablePetriNet class is responsible for maintaining the marking of the Petri net as it is updated by transitions firing, and supporting the analysis of the Petri net.     
+
+PetriNet class is responsible for adding/modifying/deleting components in a Petri net, and persisting as PNML documents
+
+ExecutablePetriNet class is responsible for maintaining the marking of the Petri net as it is updated by transitions firing, and supporting the analysis of the Petri net.     
 
 A given Petri net is instantiated as two objects: 
-* the editable Petri net is visible in the user interface for purposes of editing and persistence
-* the executable petri net is rebuilt automatically following any change in the editable Petri net, to support execution and analysis of the Petri net.  
+
+The editable Petri net is visible in the user interface for purposes of editing and persistence
+
+The executable petri net is rebuilt automatically following any change in the editable Petri net, to support execution and analysis of the Petri net.  
 
 The executable Petri net is not visible in the user interface, but a change in token counts for a given place in the executable Petri net is mirrored to the editable Petri net, to enable the user to follow the flow of execution.
 
 **Composition of Petri nets:**
-* IncludeHierarchy class enables one Petri net to include other Petri nets.       
-* Includes may be nested.
-* Includes may not be recursive.  If "A" includes "B", "B" may not include "A"
-* Each include is given an alias name, to indicate its function.
-* The same Petri net may be included multiple times under different aliases, e.g., "left-leg", "right-leg"
-* In the editable Petri net, an include consists of a Petri net name, alias, and path.
-* Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
-* Each tab enables the separate editing of its corresponding Petri net, and persistence to and from a separate PNML file.  
-* Animation or analysis can be done for any Petri net and its included Petri nets. 
-* Upon entering animation or analysis modes for a given Petri net, an executable Petri net is built, consisting of all the components in the given Petri net and its included Petri nets.
-* To ensure unique component IDs, each component in the executable Petri net is given a new ID consisting of its original ID prefixed with the concatenation of the alias IDs of the hierarchy in which it appears.  Alias assignment for the top-level Petri net is optional, and defaults to none.  
-* Example: a top-level net may have alias "root", and may include a net with alias "a", which may in turn include a net with alias "b".  Place P0 may exist in each of the three nets.  In the executable Petri net, the three places would have IDs "root.P0", "root.a.P0", and "root.a.b.P0", respectively.  If the top-level net did not have an alias, the three places would have IDs "P0", ".a.P0" and ".a.b.P0", respectively.
-* The use of component aliases, known as "view IDs", generates uniqueness in the executable Petri net, while leaving each of the consitutent Petri nets unaffected.  
-* A given component in a lower-level Petri net might have any of several view IDs at a given time, depending on the include hierarchy level at which it is animated or analyzed.  Place "P1" in the net "b" might just be "P1" if only its own Petri net is being tested, but it will be "a.b.P1" if the parent net "a" is being tested, and it will be "root.a.b.P1" if the top-level net is being tested.     
+
+IncludeHierarchy class enables one Petri net to include other Petri nets.       
+
+Includes may be nested.
+
+Includes may not be recursive.  If "A" includes "B", "B" may not include "A"
+
+Each include is given an alias name, to indicate its function.
+
+The same Petri net may be included multiple times under different aliases, e.g., "left-leg", "right-leg"
+
+In the editable Petri net, an include consists of a Petri net name, alias, and path.
+
+Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
+
+Each tab enables the separate editing of its corresponding Petri net, and persistence to and from a separate PNML file.  
+
+Animation or analysis can be done for any Petri net and its included Petri nets. 
+
+Upon entering animation or analysis modes for a given Petri net, an executable Petri net is built, consisting of all the components in the given Petri net and its included Petri nets.
+
+To ensure unique component IDs, each component in the executable Petri net is given a new ID consisting of its original ID prefixed with the concatenation of the alias IDs of the hierarchy in which it appears.  Alias assignment for the top-level Petri net is optional, and defaults to none.  
+
+Example: a top-level net may have alias "root", and may include a net with alias "a", which may in turn include a net with alias "b".  Place P0 may exist in each of the three nets.  In the executable Petri net, the three places would have IDs "root.P0", "root.a.P0", and "root.a.b.P0", respectively.  If the top-level net did not have an alias, the three places would have IDs "P0", ".a.P0" and ".a.b.P0", respectively.
+
+The use of component aliases, known as "view IDs", generates uniqueness in the executable Petri net, while leaving each of the consitutent Petri nets unaffected.  
+
+A given component in a lower-level Petri net might have any of several view IDs at a given time, depending on the include hierarchy level at which it is animated or analyzed.  Place "P1" in the net "b" might just be "P1" if only its own Petri net is being tested, but it will be "a.b.P1" if the parent net "a" is being tested, and it will be "root.a.b.P1" if the top-level net is being tested.     
 
 **Interface Places enable Petri nets in an include hierarchy to communicate:**
 
@@ -45,8 +63,7 @@ A Place may be identified as an InterfacePlace, meaning that it will be added to
 
 An InterfacePlace may have one of three statuses:  
 * Home: the InterfacePlace status in the Petri net in which its source Place is defined.     
-* Available:  the InterfacePlace status when it exists in the Interface of Petri nets other than the home Petri net, but has not yet been added to the Petri net.  InterfacePlaces are available to Petri nets that are in the parent hierarchy of the home Petri net, and are not available to Petri nets that are in the child hierarchy of the home Petri net.  
-* _Discuss:_  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
+* Available:  the InterfacePlace status when it exists in the Interface of Petri nets other than the home Petri net, but has not yet been added to the Petri net.  InterfacePlaces are available to Petri nets that are in the parent hierarchy of the home Petri net, and are not available to Petri nets that are in the child hierarchy of the home Petri net.  _Discuss:_  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
 * InUse:  the InterfacePlace status when it has been added to a Petri net.  In use interface places mirror the token counts of their source place. 
 
 A given interface place may exist only once for a given Petri net.
