@@ -1,10 +1,10 @@
 In progress:  
 
-# Hierarchical Petri Nets
+## Hierarchical Petri Nets
 
 Problem:  As Petri nets become large and complex, they become difficult to maintain and test.  It should be possible to break a problem into smaller problems, and model each smaller problem with a smaller Petri net.  It should be possible to implement and test changes in a small Petri net in at least partial isolation.  It should also be possible to test a small Petri net as part of testing a composite Petri net in which it partipates.       
 
-## Design Overview 
+### Design Overview 
 
 **Foundation:**  PIPE 5.0
 * extensive refactoring of the previous code by Sarah Tattersall
@@ -65,7 +65,7 @@ The executable Petri net is not visible in the user interface, but a change in t
 * PetriNetRunner class supports the execution of a petri net through the command line or through a Java program.  
 * Long integer can be provided as a seed for pseudo-random selection of the next transition to fire.  This enables test results to be repeatable.   
  
-**Status:**
+###Status
 
 * Separate editable from executable Petri nets:  _complete_
 * Include hierarchy (basic): _complete_
