@@ -23,7 +23,7 @@ A given Petri net is instantiated as two objects:
 
 The executable Petri net is not visible in the user interface, but a change in token counts for a given place in the executable Petri net is mirrored to the editable Petri net, to enable the user to follow the flow of execution.
 
-**Composition of Petri nets: **
+**Composition of Petri nets:**
 * IncludeHierarchy class enables one Petri net to include other Petri nets.       
 * Includes may be nested.
 * Includes may not be recursive.  If "A" includes "B", "B" may not include "A"
