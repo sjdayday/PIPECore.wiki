@@ -1,4 +1,4 @@
-In progress:  
+In progress:  https://github.com/sarahtattersall/PIPECore/pull/7/
 
 ## Hierarchical Petri Nets
 
