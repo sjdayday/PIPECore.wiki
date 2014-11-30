@@ -57,27 +57,14 @@ Each component Id in the executable Petri net is prefixed with the fully-qualifi
 
 This convention can be cumbersome in large hierarchies, so for some purposes the name is reduced to the minimum necessary to ensure uniqueness, generally just the include name.  In the example above, each of the names is unique, so "c" can be used in place of "a.b.c".  However, the same name can be re-used at multiple levels of a hierarchy.  When that is the case, the include closest to the root uses its the minimally unique name, and the minimally unique name for the lower level is the path down from the conflicting name: 
 
-* include "a":  FQN: "a", unique name: "a"
-  * include "b":  FQN: "a.b", unique name: "b"
-    * include "c":  FQN: "a.b.c", unique name: "c"
-      * include "b":  FQN: "a.b.c.b", unique name: "b.c.b"
+* include "a", FQN: "a", unique name: "a"
+  * include "b", FQN: "a.b", unique name: "b"
+    * include "c", FQN: "a.b.c", unique name: "c"
+      * include "b", FQN: "a.b.c.b", unique name: "b.c.b"
 
+#### Merge places
 
-
-
-**Composition of Petri nets:**
-
-IncludeHierarchy class enables one Petri net to include other Petri nets.       
-
-Includes may be nested.
-
-Includes may not be recursive.  If "A" includes "B", "B" may not include "A"
-
-Each include is given an alias name, to indicate its function.
-
-The same Petri net may be included multiple times under different aliases, e.g., "left-leg", "right-leg"
-
-In the editable Petri net, an include consists of a Petri net name, alias, and path.
+The mechanism for integrating two Petri nets together is to 
 
 Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
 
@@ -87,13 +74,6 @@ Animation or analysis can be done for any Petri net and its included Petri nets.
 
 Upon entering animation or analysis modes for a given Petri net, an executable Petri net is built, consisting of all the components in the given Petri net and its included Petri nets.
 
-To ensure unique component IDs, each component in the executable Petri net is given a new ID consisting of its original ID prefixed with the concatenation of the alias IDs of the hierarchy in which it appears.  Alias assignment for the top-level Petri net is optional, and defaults to none.  
-
-Example: a top-level net may have alias "root", and may include a net with alias "a", which may in turn include a net with alias "b".  Place P0 may exist in each of the three nets.  In the executable Petri net, the three places would have IDs "root.P0", "root.a.P0", and "root.a.b.P0", respectively.  If the top-level net did not have an alias, the three places would have IDs "P0", ".a.P0" and ".a.b.P0", respectively.
-
-The use of component aliases, known as "view IDs", generates uniqueness in the executable Petri net, while leaving each of the consitutent Petri nets unaffected.  
-
-A given component in a lower-level Petri net might have any of several view IDs at a given time, depending on the include hierarchy level at which it is animated or analyzed.  Place "P1" in the net "b" might just be "P1" if only its own Petri net is being tested, but it will be "a.b.P1" if the parent net "a" is being tested, and it will be "root.a.b.P1" if the top-level net is being tested.     
 
 **Interface Places enable Petri nets in an include hierarchy to communicate:**
 
