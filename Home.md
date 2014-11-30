@@ -25,9 +25,11 @@ The proposed approach to composing a large Petri net from multiple smaller nets 
 ```   
 In this example, the top-level (or root) include is named "a", and the Petri net at that level is gspn1.xml.  The child level under "a" has two includes, "b" and "bb".  Include "b" has one child, "c".  
 
+The example shows the same Petri net, "petriNet.xml", included in two different places in the hierarchy, with different names.  The include name functions like a variable name, enabling the same code to be used for multiple functions.  If one were modeling an animal, for example, a Petri net that models a leg might be included multiple times, with names "left-front", "right-rear", etc.  To avoid recursion, the only restriction on including Petri nets is that one net may not include itself.  
+
 #### Separating editable from executable Petri nets
 
-PIPE currently has two modes of operation, one where Petri nets are edited, and a second where Petri nets are executed, one or more steps at a time.  The addition of include hierarchies makes this distinction more explicit.  An individual Petri net is edited and persisted in its own file.  This enables it to be tested and maintained independently.  When multiple Petri nets are added to an include hierarchy, however, they must be combined into one Petri net for execution.  The combined net is called an "executable Petri net", and it contains the components from all of the nets in the include hierarchy, prefixed for uniqueness using the namespace defined by the include hierarchy.  The executable Petri net supports simulation and analysis, by maintaining the state of the Petri net over execution steps.
+PIPE currently has two modes of operation, one where Petri nets are edited, and a second where Petri nets are executed, one or more steps at a time.  The addition of include hierarchies makes this distinction more explicit.  An individual Petri net is edited and persisted in its own file.  This enables it to be tested and maintained independently.  When multiple Petri nets are added to an include hierarchy, however, they must be merged into one Petri net for execution.  The combined net is called an "executable Petri net", and it contains the components from all of the nets in the include hierarchy, prefixed for uniqueness using the namespace defined by the include hierarchy.  The executable Petri net supports simulation and analysis, by maintaining the state of the Petri net over execution steps.
 
 In the code the distinction between editing and execution is realized by dividing functions from the original PetriNet class across two classes: 
 * the PetriNet class is responsible for adding/modifying/deleting components in a Petri net, and supporting the persistence of a net as a PNML document.
@@ -35,7 +37,20 @@ In the code the distinction between editing and execution is realized by dividin
 
 The editable Petri net is visible in the user interface for purposes of editing and persistence.  The executable petri net is rebuilt automatically following any change in the editable Petri net, to support execution and analysis of the Petri net.  The executable Petri net is not visible in the user interface, but a change in token counts for a given place in the executable Petri net is mirrored to the corresponding place in the editable Petri net, to enable the user to follow the flow of execution in the GUI.
 
-#### Names
+#### Single Petri nets unaffected
+
+The proposed extensions should not affect the use of PIPE for its primary purpose, editing and simulating single Petri nets.  Therefore, include hierarchies are optional, and are maintained in separate files from Petri nets.  Also, the distinction between editable and executable Petri nets causes no changes in the behavior of the user interface.  
+
+#### Name uniqueness
+
+To ensure that all components in an executable Petri net are uniquely identified, each component Id is given a dotted prefix, built from the names in the include hierarchy.  Each include has a fully-qualified name, which is built by concatenating each name in the hierarchy, proceeding down from the root, delimited by "."   Examples, from the sample include hierarchy above:
+* a : root include
+** a.b : first child under the root
+*** a.b.c : first child under the first child
+** a.bb : second child under the root
+
+
+* a.P0 :  P0 in gspn1.xml (include "a")  
 
 **Composition of Petri nets:**
 
@@ -124,5 +139,6 @@ _Discuss (future):_  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("
 Issues: 
 
 recursion
+ids vs. names
 
 
