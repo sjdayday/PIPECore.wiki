@@ -45,9 +45,9 @@ The proposed extensions should not affect the use of PIPE for its primary purpos
 
 To ensure that all components in an executable Petri net are uniquely identified, each component Id is given a dotted prefix, built from the names in the include hierarchy.  Each include has a fully-qualified name, which is built by concatenating each name in the hierarchy, proceeding down from the root, delimited by "."   Examples, from the sample include hierarchy above:
 * a : root include
-** a.b : first child under the root
-*** a.b.c : first child under the first child
-** a.bb : second child under the root
+  * a.b : first child under the root
+    * a.b.c : first child under the first child
+  * a.bb : second child under the root
 
 
 * a.P0 :  P0 in gspn1.xml (include "a")  
