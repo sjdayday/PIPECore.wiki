@@ -39,7 +39,7 @@ The editable Petri net is visible in the user interface for purposes of editing 
 
 #### Single Petri nets unaffected
 
-The proposed extensions should not affect the use of PIPE for its primary purpose, editing and simulating single Petri nets.  Therefore, include hierarchies are optional, and are maintained in separate files from Petri nets.  Also, the distinction between editable and executable Petri nets causes no changes in the behavior of the user interface.  
+The proposed extensions should not affect the use of PIPE for its primary purpose, editing and simulating single Petri nets.  Therefore, include hierarchies are optional, and are maintained in separate files from Petri nets.  Also, the distinction between editable and executable Petri nets causes no changes in the behavior of the user interface.  Finally, if an include hierarchy is used, the root level (only) may be given a blank name, so that its component names in all contexts will be unchanged from the current default (see below, #Name uniqueness).  
 
 #### Name uniqueness
 
@@ -49,8 +49,11 @@ To ensure that all components in an executable Petri net are uniquely identified
     * a.b.c : first child under the first child
   * a.bb : second child under the root
 
+Each component Id in the executable Petri net is prefixed with the fully-qualified name of its include.  Examples: 
 
-* a.P0 :  P0 in gspn1.xml (include "a")  
+* a.P0 :  P0 from gspn1.xml (include "a")  
+* a.b.c.P0 :  P0 from petriNet.xml (include "a.b.c")
+* a.bb.P0 : P0 from petriNet.xml (include "a.bb")
 
 **Composition of Petri nets:**
 
