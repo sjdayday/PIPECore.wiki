@@ -49,7 +49,7 @@ To ensure that all components in an executable Petri net are uniquely identified
     * a.b.c : first child under the first child
   * a.bb : second child under the root
 
-Each component Id in the executable Petri net is prefixed with the fully-qualified name of its include.  Examples: 
+Each component Id in the executable Petri net is prefixed with the fully-qualified name (FQN) of its include.  Examples: 
 
 * a.P0 :  P0 from gspn1.xml (include "a")  
 * a.b.c.P0 :  P0 from petriNet.xml (include "a.b.c")
@@ -57,10 +57,10 @@ Each component Id in the executable Petri net is prefixed with the fully-qualifi
 
 This convention can be cumbersome in large hierarchies, so for some purposes the name is reduced to the minimum necessary to ensure uniqueness, generally just the include name.  In the example above, each of the names is unique, so "c" can be used in place of "a.b.c".  However, the same name can be re-used at multiple levels of a hierarchy.  When that is the case, the include closest to the root uses its the minimally unique name, and the minimally unique name for the lower level is the path down from the conflicting name: 
 
-* include "a":  fully-qualified name: "a", minimally unique name: "a"
-  * include "b":  fully-qualified name: "a.b", minimally unique name: "b"
-    * include "c":  fully-qualified name: "a.b.c", minimally unique name: "c"
-      * include "b":  fully-qualified name: "a.b.c.b", minimally unique name: "b.c.b"
+* include "a":  FQN: "a", unique name: "a"
+  * include "b":  FQN: "a.b", unique name: "b"
+    * include "c":  FQN: "a.b.c", unique name: "c"
+      * include "b":  FQN: "a.b.c.b", unique name: "b.c.b"
 
 
 
