@@ -33,22 +33,9 @@ In the code the distinction between editing and execution is realized by dividin
 * the PetriNet class is responsible for adding/modifying/deleting components in a Petri net, and supporting the persistence of a net as a PNML document.
 * the ExecutablePetriNet class is responsible for maintaining the marking of the Petri net as it is updated by transitions firing, and supporting the analysis of the Petri net.       
 
-Issues: 
+The editable Petri net is visible in the user interface for purposes of editing and persistence.  The executable petri net is rebuilt automatically following any change in the editable Petri net, to support execution and analysis of the Petri net.  The executable Petri net is not visible in the user interface, but a change in token counts for a given place in the executable Petri net is mirrored to the corresponding place in the editable Petri net, to enable the user to follow the flow of execution in the GUI.
 
-recursion
-
-
-**:**  
-
-
-
-A given Petri net is instantiated as two objects: 
-
-The editable Petri net is visible in the user interface for purposes of editing and persistence
-
-The executable petri net is rebuilt automatically following any change in the editable Petri net, to support execution and analysis of the Petri net.  
-
-The executable Petri net is not visible in the user interface, but a change in token counts for a given place in the executable Petri net is mirrored to the editable Petri net, to enable the user to follow the flow of execution.
+#### Names
 
 **Composition of Petri nets:**
 
@@ -132,4 +119,10 @@ _Discuss (future):_  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("
 * Integrate and release
 
 * Two weeks effort to date; 60+ additional tests. 
+
+
+Issues: 
+
+recursion
+
 
