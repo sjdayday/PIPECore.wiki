@@ -12,6 +12,7 @@ The current system works in isolation.  The state of a Petri net cannot be viewe
 
 The proposed approach to composing a large Petri net from multiple smaller nets is to define an "include hierarchy", where one top-level net includes other nets, which may in turn include other nets.  Each Petri net is maintained in its own PNML file.  The include hierarchy itself is maintained in a separate XML file, for example:
 
+```xml
   <?xml version="1.0" encoding="iso-8859-1"?>
   <include name="a" netLocation="/xml/gspn1.xml">
       <include name="b" netLocation="/xml/simpleNet.xml">
@@ -19,7 +20,7 @@ The proposed approach to composing a large Petri net from multiple smaller nets 
       </include>
       <include name="bb" netLocation="/xml/petriNet.xml"/>
   </include>
-   
+```   
 
 **Separating editable from executable Petri nets:**  
 
