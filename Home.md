@@ -141,7 +141,7 @@ _Discuss (future):_  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("
 
 Issues: 
 
-recursion
+recursion:  add limits to recursion? 
 ids vs. names
 
 
