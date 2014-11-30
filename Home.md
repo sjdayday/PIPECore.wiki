@@ -2,7 +2,9 @@ In progress:  https://github.com/sarahtattersall/PIPECore/pull/7/
 
 ## Hierarchical Petri Nets & External Interfaces
 
-Problem:  As Petri nets become large and complex, they become difficult to maintain and test.  It should be possible to break a problem into smaller problems, and model each smaller problem with a smaller Petri net.  It should be possible to implement and test changes in a small Petri net in at least partial isolation.  It should also be possible to test a small Petri net as part of testing a composite Petri net in which it participates.       
+### Problems and limitations  
+
+As Petri nets become large and complex, they become difficult to maintain and test.  It should be possible to break a problem into smaller problems, and model each smaller problem with a smaller Petri net.  It should be possible to implement and test changes in a small Petri net in at least partial isolation.  It should also be possible to test a small Petri net as part of testing a composite Petri net in which it participates.       
 
 The current system works in isolation.  The state of a Petri net cannot be viewed or modified externally. A Petri net cannot be used to drive the behavior of some other system. 
 
@@ -10,7 +12,7 @@ The current system works in isolation.  The state of a Petri net cannot be viewe
 
 #### Hierarchical Nets
 
-The proposed approach to composing a large Petri net from multiple smaller nets is to define an "include hierarchy", where one top-level net includes other nets, which may in turn include other nets.  Each Petri net is maintained in its own PNML file.  The include hierarchy itself is maintained in a separate XML file, for example:
+The proposed approach to composing a large Petri net from multiple smaller nets is to define an "include hierarchy", where one top-level net includes other nets, which may in turn include other nets.  Each Petri net is maintained in its own PNML file.  The include hierarchy itself is maintained in a separate XML file:
 
 ```xml
   <?xml version="1.0" encoding="iso-8859-1"?>
@@ -21,6 +23,14 @@ The proposed approach to composing a large Petri net from multiple smaller nets 
       <include name="bb" netLocation="/xml/petriNet.xml"/>
   </include>
 ```   
+In this example, the top-level (or root) include is named "a", and the Petri net at that level is gspn1.xml.  The child level under "a" has two includes, "b" and "bb".  Include "b" has one child, "c".  
+
+PIPE currently has two modes of operation, one where Petri nets are edited, and a second where Petri nets are executed, one or more steps at a time.  The addition of include hierarchies makes this distinction more explicit.  An individual Petri net is edited and persisted in its own file.  This enables it to be tested and maintained independently.  When multiple Petri nets are combined 
+
+Issues: 
+
+recursion
+
 
 **Separating editable from executable Petri nets:**  
 
