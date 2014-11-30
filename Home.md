@@ -8,9 +8,9 @@ As Petri nets become large and complex, they become difficult to maintain and te
 
 The current system works in isolation.  The state of a Petri net cannot be viewed or modified externally. A Petri net cannot be used to drive the behavior of some other system. 
 
-### Design Overview 
+### Hierarchical Nets
 
-#### Hierarchical Nets
+#### Include hierarchy
 
 The proposed approach to composing a large Petri net from multiple smaller nets is to define an "include hierarchy", where one top-level net includes other nets, which may in turn include other nets.  Each Petri net is maintained in its own PNML file.  The include hierarchy itself is maintained in a separate XML file:
 
@@ -25,18 +25,22 @@ The proposed approach to composing a large Petri net from multiple smaller nets 
 ```   
 In this example, the top-level (or root) include is named "a", and the Petri net at that level is gspn1.xml.  The child level under "a" has two includes, "b" and "bb".  Include "b" has one child, "c".  
 
-PIPE currently has two modes of operation, one where Petri nets are edited, and a second where Petri nets are executed, one or more steps at a time.  The addition of include hierarchies makes this distinction more explicit.  An individual Petri net is edited and persisted in its own file.  This enables it to be tested and maintained independently.  When multiple Petri nets are combined 
+#### Separating editable from executable Petri nets
+
+PIPE currently has two modes of operation, one where Petri nets are edited, and a second where Petri nets are executed, one or more steps at a time.  The addition of include hierarchies makes this distinction more explicit.  An individual Petri net is edited and persisted in its own file.  This enables it to be tested and maintained independently.  When multiple Petri nets are added to an include hierarchy, however, they must be combined into one Petri net for execution.  The combined net is called an "executable Petri net", and it contains the components from all of the nets in the include hierarchy, prefixed for uniqueness using the namespace defined by the include hierarchy.  The executable Petri net supports simulation and analysis, by maintaining the state of the Petri net over execution steps.
+
+In the code the distinction between editing and execution is realized by dividing functions from the original PetriNet class across two classes: 
+* the PetriNet class is responsible for adding/modifying/deleting components in a Petri net, and supporting the persistence of a net as a PNML document.
+* the ExecutablePetriNet class is responsible for maintaining the marking of the Petri net as it is updated by transitions firing, and supporting the analysis of the Petri net.       
 
 Issues: 
 
 recursion
 
 
-**Separating editable from executable Petri nets:**  
+**:**  
 
-PetriNet class is responsible for adding/modifying/deleting components in a Petri net, and persisting as PNML documents
 
-ExecutablePetriNet class is responsible for maintaining the marking of the Petri net as it is updated by transitions firing, and supporting the analysis of the Petri net.     
 
 A given Petri net is instantiated as two objects: 
 
