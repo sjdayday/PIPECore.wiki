@@ -8,13 +8,19 @@ The current system works in isolation.  The state of a Petri net cannot be viewe
 
 ### Design Overview 
 
+#### Hierarchical Nets
 
-**Foundation:**  PIPE 5.0
-* extensive refactoring of the previous code by Sarah Tattersall
-* separation of business logic (pipe-core) from user interface (pipe-gui)
-* packaged as Maven artifacts: pipe-core is independent, pipe-gui depends on pipe-core
-* unit tests pipe-core: 315 tests, 89% code coverage
-* unit tests pipe-gui: 207 tests, 56% code coverage
+The proposed approach to composing a large Petri net from multiple smaller nets is to define an "include hierarchy", where one top-level net includes other nets, which may in turn include other nets.  Each Petri net is maintained in its own PNML file.  The include hierarchy itself is maintained in a separate XML file, for example:
+
+<pre>
+<?xml version="1.0" encoding="iso-8859-1"?>
+<include name="a" netLocation="/xml/gspn1.xml">
+    <include name="b" netLocation="/xml/simpleNet.xml">
+    	<include name="c" netLocation="/xml/petriNet.xml"/>
+	</include>
+	<include name="bb" netLocation="/xml/petriNet.xml"/>
+</include>
+</pre>   
 
 **Separating editable from executable Petri nets:**  
 
