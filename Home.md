@@ -100,7 +100,7 @@ The default scope of visibility of a place in the interface of an include, is th
 * parent:  the immediate parent of an include, e.g., a place in “c” would be visible in “b” but not in “a” or “bb”.   
 * parents & siblings:  in addition to parents, the peers of an include under the same parent, e.g., a place in “b” would be visible in “bb”, as well as in "a" as its parent, but would not be visible in “c”.  This might be useful in modeling peer-to-peer interactions.  In such a case, the parent of the peers could just be an include with an empty Petri net, serving only to establish the peer relationship between the siblings, who communicate with each other directly through their interfaces. 
 * all:  any other include in the hierarchy, e.g., a place in “bb” would be visible to “a”, “b” and “c”.  This provides maximum flexibility, but should probably only be used in unusual circumstances, as its use would tend to introduce cyclic dependencies.  
-
+[[images/access.png]]
 
 For simplicity, as currently implemented, the access scope at the top or root level of the include hierarchy cascades down through the hierarchy.  I don’t know if more flexibility will be desirable. 
 Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
