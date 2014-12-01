@@ -95,15 +95,21 @@ step 3:
 "Home", "away" (and "available") are just different states of one place.  These states are merged when the executable Petri net is built, and only the home place is retained.  Any arc to or from an away place is re-built to the corresponding home place, and the away place is dropped.  (Available places are those that have not yet been added to a net, and are therefore ignored in building the executable Petri net.)  
 [[images/merge9.png]]
 
+Although only home places exist in the executable Petri net, both home and away places are saved to their corresponding PNML files, and re-built when those files are opened.  In our example, if the file for "a" were opened by itself, it would have a place with Id "b.P0" that would behave like any other place.  Only when the include hierarchy is opened, will the interface be re-established between the away place b.P0 in "a", and the home place P0 in "b". 
 
 The default scope of visibility of a place in the interface of an include, is the parents of that include.  In our first example, a place added to the interface in “c” would be accessible (available) in “b” and “a”, but not in “bb”.  Other access scopes are supported:
 * parent:  the immediate parent of an include, e.g., a place in “c” would be visible in “b” but not in “a” or “bb”.   
 * parents & siblings:  in addition to parents, the peers of an include under the same parent, e.g., a place in “b” would be visible in “bb”, as well as in "a" as its parent, but would not be visible in “c”.  This might be useful in modeling peer-to-peer interactions.  In such a case, the parent of the peers could just be an include with an empty Petri net, serving only to establish the peer relationship between the siblings, who communicate with each other directly through their interfaces. 
 * all:  any other include in the hierarchy, e.g., a place in “bb” would be visible to “a”, “b” and “c”.  This provides maximum flexibility, but should probably only be used in unusual circumstances, as its use would tend to introduce cyclic dependencies.  
+
 [[images/access.png]]
 
 For simplicity, as currently implemented, the access scope at the top or root level of the include hierarchy cascades down through the hierarchy.  I don’t know if more flexibility will be desirable. 
 Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
+
+
+
+
 
 Each tab enables the separate editing of its corresponding Petri net, and persistence to and from a separate PNML file.  
 
@@ -112,31 +118,7 @@ Animation or analysis can be done for any Petri net and its included Petri nets.
 Upon entering animation or analysis modes for a given Petri net, an executable Petri net is built, consisting of all the components in the given Petri net and its included Petri nets.
 
 
-**Interface Places enable Petri nets in an include hierarchy to communicate:**
 
-A Place may be identified as an InterfacePlace, meaning that it will be added to the Interface of the IncludeHierarchy of the Petri net in which it is defined.
-
-An InterfacePlace may have one of three statuses:  
-* Home: the InterfacePlace status in the Petri net in which its source Place is defined.     
-* Available:  the InterfacePlace status when it exists in the Interface of Petri nets other than the home Petri net, but has not yet been added to the Petri net.  InterfacePlaces are available to Petri nets that are in the parent hierarchy of the home Petri net, and are not available to Petri nets that are in the child hierarchy of the home Petri net.  _Discuss:_  InterfacePlaces are/are not available in Petri nets at the same level of include hierarchy as the home Petri net.  For example, if an interface place is defined in home net "left", corresponding to place "root.left.P0", then it is/is not available to net "right" that is also a child of "root".
-* InUse:  the InterfacePlace status when it has been added to a Petri net.  In use interface places mirror the token counts of their source place. 
-
-A given interface place may exist only once for a given Petri net.
-
-Unique interface place IDs are created by suffixing the ID with "-I".  
-
-Example:  net "root" includes net "a" which includes net "b", which has place "P0".  "P0" is then added to the interface of net "b", which causes three interface places to be created: 
-* "b.P0-I" with home status in net "b"
-* "a.b.P0-I" with available status in net "a"
-* "root.a.b.P0-I" with available status in net "root"
-
-Example (continued): 
-* If "a.b.P0-I" is added as a component to the root Petri net, its name is unaffected, but its status changes to in use, and its marking will mirror the marking of place "P0" in "b".
-Example (continued):  When the "root" net is animated, an executable Petri net is created with these components:
-* "root.a.b.P0" is the source place corresponding to "P0" in "b"
-* "root.a.b.P0-I" is the interface place corresponding to the in-use interface place in "root"
-
-Example (continued):  a marking change to "root.a.b.P0" or to "root.a.b.P0-I" will be mirrored to the other, as well as to the source place, "P0" in "b".
 
 InterfacePlaces will be persisted to / from the PNML documents for their corresponding Petr nets. 
 
