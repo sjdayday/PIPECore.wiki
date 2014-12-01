@@ -4,7 +4,9 @@
 
 As Petri nets become large and complex, they become difficult to maintain and test.  It should be possible to break a problem into smaller problems, and model each smaller problem with a smaller Petri net.  It should be possible to implement and test changes in a small Petri net in at least partial isolation.  It should also be possible to test a small Petri net as part of testing a composite Petri net in which it participates.       
 
-The current system works in isolation.  The state of a Petri net cannot be viewed or modified externally. A Petri net cannot be used to drive the behavior of some other system. 
+The current system works in isolation.  The state of a Petri net cannot be viewed or modified externally. A Petri net cannot be used to drive the behavior of some other system.  
+
+The current system depends on the user interface for execution of a Petri net.  The separation of logic between the core and GUI projects introduces the potential for Petri net execution independent of the GUI. 
 
 ------------
 
@@ -111,18 +113,36 @@ Each include is opened as a separate tab in the user interface; tabs are opened 
 
 ### External Interfaces
 
-####  
+So far, we've talked about how to make multiple 
 
+#### 
 
-**Execution independent of the user interface:**
-* PetriNetRunner class supports the execution of a petri net through the command line or through a Java program.  
-* Long integer can be provided as a seed for pseudo-random selection of the next transition to fire.  This enables test results to be repeatable.   
- 
-###Status
+* so far, interface among PNs w/in same IH.  
+* interfaces to / from external systems:  two approches 
+* External places 
+* start by adding a place to home net
+  image
+* 
 
-Issues: 
+### Execution outside the GUI
+
+The Runner interface enables execution of Petri nets and include hierarchies independently from the GUI.  The current implementation is PetriNetRunner, which supports the execution of a petri net or include hierarchy through the command line or through a Java program.  Clients may request that execution be stopped after a given number of steps.  An initial seed for pseudo-random operations can be provided; this is useful for generating repeatable test results, so that the "random" selection of the next enabled transition is in fact deterministic.   
+
+The current implementation is single-threaded -- a separate instance of PetriNetRunner is required for each Petri net or include hierarchy to be executed. 
+
+#### Program capabilities
+
+The following services are only available through the Runner API, not through command line invocation. 
+
+Program clients may listen for global events, including execution start and completion, and each "firing" -- the round (step) that has just completed, the transition that fired, and the prior and resulting marking of the executable Petri net. 
+
+Program clients may also listen for token changes to places that have External interface status.  Clients may also request that External places be marked.  Finally, clients may provide a context for external transitions. 
+
+### Questions and next steps
 
 recursion:  add limits to recursion? 
 ids vs. names
+component reuse
+multi-threading
 
 
