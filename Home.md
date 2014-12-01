@@ -113,10 +113,16 @@ Each include is opened as a separate tab in the user interface; tabs are opened 
 
 ### External Interfaces
 
-So far, we've talked about how to make multiple 
+So far, we've talked about how to make multiple Petri nets talk to one another in the same include hierarchy, through merge places.  Next, we talk about how a Petri net can interface to an external system.  Two mechanisms are proposed.  First, another system can listen for changes in the marking of a given place, or can request an update to the marking of a place.  Second, a type of transition can be configured, which when fired, passes control to an external system for processing, prior to marking the outbound places of the transition.  In some cases, these two mechanisms are equivalent.  
 
-#### 
+#### External places
 
+To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [[#Execution outside the GUI]]), which builds and runs executable Petri nets.  The Runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  External requests are made using the fully-qualified name for the place.
+
+#### Input-only and Output-only semantics
+
+arc constraints
+#### External transitions
 * so far, interface among PNs w/in same IH.  
 * interfaces to / from external systems:  two approches 
 * External places 
@@ -144,5 +150,5 @@ recursion:  add limits to recursion?
 ids vs. names
 component reuse
 multi-threading
-
+FQN vs. minimally unique names for EPN
 
