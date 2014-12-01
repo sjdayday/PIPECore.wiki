@@ -62,10 +62,19 @@ This convention can be cumbersome in large hierarchies, so for some purposes the
     * include "c", FQN: "a.b.c", unique name: "c"
       * include "b", FQN: "a.b.c.b", unique name: "b.c.b"
 
-#### Merge places
+#### Interface: merge places
 
-The mechanism for integrating two Petri nets together is to 
+The sample include hierarchy above suggests that the net at level “a” needs services provided by the “b” and “bb” nets, and “b” in turns needs services provided by “c”.  In this composition of components, “a” marks one or more places in “b”, which triggers processing in “b”.  This may result in marking other places in “b”, which signal completion of processing in “b”, and which may in turn trigger subsequent processing in “a”.  To encapsulate the function in “b” as much as possible, we define a subset of places in “b” as constituting the interface for “b”.  The typical semantics of the interface is that one or more of the places are entry points, whose marking starts processing in “b”, and one or more of the places are exit points, whose marking return values to the caller.  
 
+Suppose place P0 in “b” is an entry point for processing.  We add it to the interface for “b”, and define that it should be visible to nets that are parents of “b” in the include hierarchy.  We say that P0 in “b” is the “home” place.  It is copied to the parent nets, “a” in this case, and becomes “available” to be used.  The copied place is given the minimally unique Id corresponding to the home place, “b.P0” in this case.  To use the copied place in “a”, we add it to Petri net, at which point we call it an “away” place.  We can add arcs in “a” to b.P0 like we would for any other place in “a”.  
+
+Home and away places mirror each other’s token counts.  If away place b.P0 is marked in “a”, then home place P0 in “b” will also be marked, and if the tokens in P0 in “b” are consumed, they will also be consumed in b.P0 in “a” (figure 1).  This enables us to view “a” and “b” as separate networks in the GUI, with separate home and away places laid out in the GUI as best expresses the logic.  But home and away (and available) are just different states of one place.  These states are merged when the executable Petri net is built.  Any arc to or from an away place is re-built to the corresponding home place, and the away place is dropped.  (Available places are those that have not yet been added to a net, and are therefore ignored in building the executable Petri net.)  
+
+The natural scope of visibility of a place in the interface of an include, is the parents of that include.  In our example, a place added to the interface in “c” would be accessible (available) in “b” and “a”, but not in “bb”.  Other access scopes are supported:
+* sibling:  the peers of an include under the same parent, e.g., a place in “b” would be visible in “bb” but not in “a” or “c”.  This might be useful in modeling peer-to-peer interactions.  In such a case, the parent of the peers could just be an empty container with an empty Petri net, serving only to establish the peer relationship between the siblings, who communicate with each other directly through their interfaces. 
+* all:  any other include in the hierarchy, e.g., a place in “bb” would be visible to “a”, “b” and “c”.  This provides maximum flexibility, but should probably only be used in unusual circumstances, as its use will tend to introduce cyclic dependencies.  
+
+For simplicity, as currently implemented, the access scope at the top or root level of the include hierarchy cascades down through the hierarchy.  I don’t know if more flexibility will be desirable. 
 Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
 
 Each tab enables the separate editing of its corresponding Petri net, and persistence to and from a separate PNML file.  
