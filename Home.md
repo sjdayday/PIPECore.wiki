@@ -117,9 +117,11 @@ So far, we've talked about how to make multiple Petri nets talk to one another i
 
 #### External places
 
-To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [Execution outside the GUI](#runner)), which builds and runs executable Petri nets.  The Runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  External requests are made using the fully-qualified name for the place.
+To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [Execution outside the GUI](#runner)), which builds and runs executable Petri nets.  The runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  Because what is being accessed through the runner is the executable Petri net, external requests are made using the fully-qualified name for the place.
 
 #### Input-only and Output-only semantics
+
+
 
 arc constraints
 #### External transitions
@@ -146,9 +148,10 @@ Program clients may also listen for token changes to places that have External i
 
 ### Questions and next steps
 
-recursion:  add limits to recursion? 
-ids vs. names
-component reuse
-multi-threading
-FQN vs. minimally unique names for EPN
-
+* recursion:  add limits to recursion? 
+* ids vs. names
+*component reuse
+* multi-threading
+* FQN vs. minimally unique names for EPN
+* gui thoughts
+* xml / pnml 
