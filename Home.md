@@ -75,7 +75,7 @@ We add P0 to the interface for “b”, and define that it should be visible to 
 Place P0 is copied to the parent nets, “a” in this case, and becomes “available” to be used.  The copied place is given the minimally unique Id corresponding to the home place, “b.P0” in this case.  
 [[images/merge3.png]]
 
-To use the copied place in “a”, we add it to Petri net, at which point we call it an “away” place.  
+To use the copied place in “a”, we add it to the Petri net, at which point we call it an “away” place.  
 [[images/merge4.png]]
 
 We can add arcs in “a” to b.P0 like we would for any other place in “a”.  It is a place like any other, just with a different status.
