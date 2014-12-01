@@ -8,7 +8,7 @@ The current system works in isolation.  The state of a Petri net cannot be viewe
 
 ------------
 
-The design described below, is largely based on work by researchers and graduate students at the International Computer Sciences Institute (ICSI), work which was itself based on PIPE v2.  Credit for those ideas belongs to Srini Narayanan, Jerry Feldman, Leon Barrett, and Malte Schilling.  The initial implementation of the design is available in this pull request:  https://github.com/sarahtattersall/PIPECore/pull/7/    
+The design described below, is largely based on work by researchers and graduate students at the International Computer Sciences Institute ([ICSI](http://www.icsi.berkeley.edu/icsi/)), work which was itself based on PIPE v2.  Credit for those ideas belongs to Srini Narayanan, Jerry Feldman, Leon Barrett, and Malte Schilling.  The initial implementation of the design is available in this pull request:  https://github.com/sarahtattersall/PIPECore/pull/7/   This initial implementation would not have been possible without the thorough refactoring of PIPE done last year by Sarah Tattersall.      
 
 ### Hierarchical Nets
 
