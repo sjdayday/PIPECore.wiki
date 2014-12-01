@@ -69,7 +69,7 @@ The sample include hierarchy above suggests that the net at level “a” needs 
 Suppose place P0 in “b” is an entry point for processing that we would like to invoke from "a".  
 [[images/merge1.png]]
 
-We add it to the interface for “b”, and define that it should be visible to nets that are parents of “b” in the include hierarchy.  We say that P0 in “b” is the “home” place.  
+We add P0 to the interface for “b”, and define that it should be visible to nets that are parents of “b” in the include hierarchy.  We say that P0 in “b” is the “home” place.  
 [[images/merge2.png]]
 
 Place P0 is copied to the parent nets, “a” in this case, and becomes “available” to be used.  The copied place is given the minimally unique Id corresponding to the home place, “b.P0” in this case.  
@@ -83,8 +83,18 @@ We can add arcs in “a” to b.P0 like we would for any other place in “a”.
   
 Home and away places mirror each other’s token counts.  If away place b.P0 is marked in “a”, then home place P0 in “b” will also be marked, and if the tokens in P0 in “b” are consumed, they will also be consumed in b.P0 in “a”. This enables us to view “a” and “b” as separate networks in the GUI, with separate home and away places laid out in the GUI as best expresses the logic.  
 
+step 1: 
+[[images/merge6.png]]
 
-But home and away (and available) are just different states of one place.  These states are merged when the executable Petri net is built.  Any arc to or from an away place is re-built to the corresponding home place, and the away place is dropped.  (Available places are those that have not yet been added to a net, and are therefore ignored in building the executable Petri net.)  
+step 2:
+[[images/merge7.png]]
+
+step 3:
+[[images/merge8.png]]
+
+"Home", "away" (and "available") are just different states of one place.  These states are merged when the executable Petri net is built, and only the home place is retained.  Any arc to or from an away place is re-built to the corresponding home place, and the away place is dropped.  (Available places are those that have not yet been added to a net, and are therefore ignored in building the executable Petri net.)  
+[[images/merge9.png]]
+
 
 The natural scope of visibility of a place in the interface of an include, is the parents of that include.  In our example, a place added to the interface in “c” would be accessible (available) in “b” and “a”, but not in “bb”.  Other access scopes are supported:
 * sibling:  the peers of an include under the same parent, e.g., a place in “b” would be visible in “bb” but not in “a” or “c”.  This might be useful in modeling peer-to-peer interactions.  In such a case, the parent of the peers could just be an empty container with an empty Petri net, serving only to establish the peer relationship between the siblings, who communicate with each other directly through their interfaces. 
