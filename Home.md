@@ -1,5 +1,3 @@
-In progress:  https://github.com/sarahtattersall/PIPECore/pull/7/
-
 ## Hierarchical Petri Nets & External Interfaces
 
 ### Problems and limitations  
@@ -7,6 +5,10 @@ In progress:  https://github.com/sarahtattersall/PIPECore/pull/7/
 As Petri nets become large and complex, they become difficult to maintain and test.  It should be possible to break a problem into smaller problems, and model each smaller problem with a smaller Petri net.  It should be possible to implement and test changes in a small Petri net in at least partial isolation.  It should also be possible to test a small Petri net as part of testing a composite Petri net in which it participates.       
 
 The current system works in isolation.  The state of a Petri net cannot be viewed or modified externally. A Petri net cannot be used to drive the behavior of some other system. 
+
+------------
+
+The design described below, is largely based on work by researchers and graduate students at the International Computer Sciences Institute (ICSI), work which was itself based on PIPE v2.  Credit for those ideas belongs to Srini Narayanan, Jerry Feldman, Leon Barrett, and Malte Schilling.  The initial implementation of the design is available in this pull request:  https://github.com/sarahtattersall/PIPECore/pull/7/    
 
 ### Hierarchical Nets
 
@@ -107,46 +109,16 @@ The default scope of visibility of a place in the interface of an include, is th
 For simplicity, as currently implemented, the access scope at the top or root level of the include hierarchy cascades down through the hierarchy.  I don’t know if more flexibility will be desirable. 
 Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
 
+### External Interfaces
 
+####  
 
-
-
-Each tab enables the separate editing of its corresponding Petri net, and persistence to and from a separate PNML file.  
-
-Animation or analysis can be done for any Petri net and its included Petri nets. 
-
-Upon entering animation or analysis modes for a given Petri net, an executable Petri net is built, consisting of all the components in the given Petri net and its included Petri nets.
-
-
-
-
-InterfacePlaces will be persisted to / from the PNML documents for their corresponding Petr nets. 
-
-_Discuss:_  should interface places have an explicit designation for input or output?
-
-_Discuss (future):_  ExternalInputPlace ("Sensor Place"), ExternalOutputPlace ("Motor Place")
 
 **Execution independent of the user interface:**
 * PetriNetRunner class supports the execution of a petri net through the command line or through a Java program.  
 * Long integer can be provided as a seed for pseudo-random selection of the next transition to fire.  This enables test results to be repeatable.   
  
 ###Status
-
-* Separate editable from executable Petri nets:  _complete_
-* Include hierarchy (basic): _complete_
-* PetriNetRunner: _complete_
-* Interface places:  _in progress_
-* XML persistence (includes)
-* XML persistence (interface places)
-* GUI (includes)
-* GUI (interface places)
-* Include hierarchy (complete, e.g., no recursion)
-* Module-gui integration
-* Documentation
-* Integrate and release
-
-* Two weeks effort to date; 60+ additional tests. 
-
 
 Issues: 
 
