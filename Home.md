@@ -119,9 +119,11 @@ So far, we've talked about how to make multiple Petri nets talk to one another i
 
 To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [Execution outside the GUI](#runner)), which builds and runs executable Petri nets.  The runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  Because what is being accessed through the runner is the executable Petri net, external requests are made using the fully-qualified name for the place.
 
-#### Input-only and Output-only semantics
+#### Input-only and Output-only places
 
+The design of a Petri net is more clear when entry and exit places are distinct.  When a place is added to the interface of its include hierarchy, it can be designated as either "input-only" or "output-only".  An input-only place is an entry point, which is marked to start processing.  For this purpose, an away net and an external system are treated the same way.This is implemented through an "arc constraint," implemented through the place status, that controls what kind of arcs a place will accept, when it is accessed outside of its home Petri net.    A place with an input-only arc constraint will only accept an inbound arc, and a place with an output-only arc constraint will only accept an outbound arc.  
 
+If neither input-only nor output-only are flagged, the place will accept any arc.  There may be times when this is necessary, but it should probably be discouraged.  
 
 arc constraints
 #### External transitions
@@ -155,3 +157,4 @@ Program clients may also listen for token changes to places that have External i
 * FQN vs. minimally unique names for EPN
 * gui thoughts
 * xml / pnml 
+* currently listening does not include consuming. 
