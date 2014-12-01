@@ -117,7 +117,7 @@ So far, we've talked about how to make multiple Petri nets talk to one another i
 
 #### External places
 
-To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [#Execution outside the GUI]), which builds and runs executable Petri nets.  The Runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  External requests are made using the fully-qualified name for the place.
+To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [Execution outside the GUI](#runner)), which builds and runs executable Petri nets.  The Runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  External requests are made using the fully-qualified name for the place.
 
 #### Input-only and Output-only semantics
 
@@ -130,7 +130,7 @@ arc constraints
   image
 * 
 
-### Execution outside the GUI
+### <a name="runner"></a>Execution outside the GUI
 
 The Runner interface enables execution of Petri nets and include hierarchies independently from the GUI.  The current implementation is PetriNetRunner, which supports the execution of a petri net or include hierarchy through the command line or through a Java program.  Clients may request that execution be stopped after a given number of steps.  An initial seed for pseudo-random operations can be provided; this is useful for generating repeatable test results, so that the "random" selection of the next enabled transition is in fact deterministic.   
 
