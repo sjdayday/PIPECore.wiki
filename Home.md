@@ -121,7 +121,8 @@ To make a place externally accessible, it is added to the interface for its incl
 
 #### Input-only and Output-only places
 
-The design of a Petri net is more clear when entry and exit places are distinct.  When a place is added to the interface of its include hierarchy, it can be designated as either "input-only" or "output-only".  An input-only place is an entry point, which is marked to start processing.  For this purpose, an away net and an external system are treated the same way.This is implemented through an "arc constraint," implemented through the place status, that controls what kind of arcs a place will accept, when it is accessed outside of its home Petri net.    A place with an input-only arc constraint will only accept an inbound arc, and a place with an output-only arc constraint will only accept an outbound arc.  
+The design of a Petri net is more clear when entry and exit places are distinct.  When a place is added to the interface of its include hierarchy, it can be designated as either "input-only" or "output-only".  An input-only place is an entry point, which is marked to start processing.  For this purpose, an away net and an external system are treated the same way.
+This is implemented through an "arc constraint," implemented through the place status, that controls what kind of arcs a place will accept, when it is accessed outside of its home Petri net.    A place with an input-only arc constraint will only accept an inbound arc, and a place with an output-only arc constraint will only accept an outbound arc.  
 
 If neither input-only nor output-only are flagged, the place will accept any arc.  There may be times when this is necessary, but it should probably be discouraged.  
 
