@@ -1,5 +1,5 @@
 [home](https://github.com/sjdayday/PIPECore/wiki)
-[back](https://github.com/sjdayday/PIPECore/wiki/Hierarchical-Nets)
+or [back](https://github.com/sjdayday/PIPECore/wiki/Hierarchical-Nets)
 
 ### External Interfaces
 
