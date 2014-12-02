@@ -1,3 +1,6 @@
+[home](https://github.com/sjdayday/PIPECore/wiki) or
+[back](https://github.com/sjdayday/PIPECore/wiki/Execution-outside-GUI)
+
 
 ### Questions and next steps
 
