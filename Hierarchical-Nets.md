@@ -98,3 +98,5 @@ The default scope of visibility of a place in the interface of an include, is th
 
 For simplicity, as currently implemented, the access scope at the top or root level of the include hierarchy cascades down through the hierarchy.  I don’t know if more flexibility will be desirable. 
 Each include is opened as a separate tab in the user interface; tabs are opened in a cascade until all included Petri nets are visible.  
+
+[Continue to External Interfaces][[External Interfaces]]
