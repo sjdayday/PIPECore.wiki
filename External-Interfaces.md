@@ -11,7 +11,7 @@ To make a place externally accessible, it is added to the interface for its incl
 
 A typical interaction might look as follows.  To begin with, the external system requests to be informed at any point in the future of changes to the token counts for an externally accessible place of interest, in this case, a.b.P1.  The runner registers this listener request, internally, and then registers itself as a listener for token changes in a.b.P1. 
 [[images/external1.png]]
-_The blue square around a.b.P1 indicates it is an external place. The blue triangle in the lower right indicates it is an [output-only place](#only) and the blue triangle to the upper right of a.b.P0 indicates it is an [input-only place](#only).  These are just thoughts on how these components might be rendered in the GUI; nothing has been implemented yet._
+_The blue square around a.b.P1 indicates it is an external place. The blue triangle in the lower right indicates it is an [output-only place](#only) and the blue triangle to the upper left of a.b.P0 indicates it is an [input-only place](#only).  These are just thoughts on how these components might be rendered in the GUI; nothing has been implemented yet._
 
 Next, the external system requests that external place a.b.P0 be marked.
 [[images/external2.png]]
