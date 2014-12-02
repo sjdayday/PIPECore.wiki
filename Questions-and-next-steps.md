@@ -4,7 +4,7 @@
 
 ### Questions and next steps
 
-For the most part, the design described above has been implemented in the current code, although many test cases are pending, as well as some refactoring.  Now seems a good time to get a sanity check on the approach, and to discuss areas where I'm unsure.  In no particular order:
+For the most part, the design described above has been implemented in the current code, although many test cases are pending, as well as some refactoring.  Now seems a good time to get a sanity check on the approach, and to discuss areas where I'm unsure.  There are some next steps that make sense to me, if time were no object.  Since I need to get a dissertation written, time is an object, so unless something is critical, I may not get to it.  In no particular order:
 
 * I have little background in PNML, so the current XML / PNML persistence is rudimentary.  The format for the include hierarchy is just XML; I have no idea how or whether it could be integrated with the PNML standards.  Within the Petri net itself, the new  ExternalTransition and PlaceStatus classes have to be persisted.  I followed a mechanism used in the existing persistence for Transitions, and added an attribute for external transitions to a field called "toolspecific", where other PIPE-specific attributes are stored.  Along similar lines, I then added a "toolspecificplace" field to the AdaptedPlace class to persist the PlaceStatus information.  Any suggestions on how to improve this approach would be welcome. 
 * The current implementation does not allow Petri nets to call themselves recursively through the include hierarchy.  Is this too restrictive?  Perhaps recursion could be allowed with an explicit limit on the depth.  
