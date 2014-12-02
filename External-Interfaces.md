@@ -9,7 +9,11 @@ So far, we've talked about how to make multiple Petri nets talk to one another i
 
 To make a place externally accessible, it is added to the interface for its include hierarchy, and flagged for external access.  Just as for the merge case discussed above, adding a place to the interface changes the status of the place, but otherwise does not affect its behavior -- all interface-related behavior is implemented through the PlaceStatus associated with each Place.  Providing access to a given place is accomplished through collaboration with the Runner interface (see [[Execution outside GUI]]), which builds and runs executable Petri nets.  The runner enables an external system to listen for changes to the marking of a given place, or to request that a given place be marked.  Only places whose PlaceStatus is set for external access are available.  Because what is being accessed through the runner is the executable Petri net, external requests are made using the fully-qualified name for the place.
 
-#### Input-only and Output-only places
+A typical interaction might look as follows.  To begin with, the external system requests to be informed of changes to the token counts for an externally accessible place of interest, in this case, a.b.P1.
+[[images/external1.png]]
+_The blue square around a.b.P1 indicates it is an external place. The blue triangle in the lower right indicates it is an [output-only place](#only) and the blue triangle to the upper right of a.b.P0 indicates it is an [output-only place](#only).  These are just thoughts on how these components might be rendered in the GUI; nothing has been implemented yet._
+
+#### <a name="only"></a>Input-only and Output-only places
 
 The design of a Petri net is more clear when entry and exit places are distinct.  When a place is added to the interface of its include hierarchy, it can be designated as either "input-only" or "output-only".  This designation applies to both merge places and external places.  
 
