@@ -19,35 +19,33 @@ Next, the external system requests that external place a.b.P0 be marked.
 The runner marks a.b.P0, triggering processing of the executable Petri net.
 [[images/external3.png]]
 
-The executable Petri net runs some number of steps and marks the external place a.b.P1.
+The executable Petri net runs some number of steps and marks the external place a.b.P1, causing the runner to be notified of the updated marking.
 [[images/external4.png]]
 
-The runner is notified of the updated marking of a.b.P1, and in turn notifies the external system.
+The runner notifies the external system.
 [[images/external5.png]]
- 
-
-
 
 #### <a name="only"></a>Input-only and Output-only places
 
-The design of a Petri net is more clear when entry and exit places are distinct.  When a place is added to the interface of its include hierarchy, it can be designated as either "input-only" or "output-only".  This designation applies to both merge places and external places.  
+The design of a Petri net is more clear when entry and exit places are distinct.  When a place is added to the interface of its include hierarchy, it can be designated as either "input-only" or "output-only".  This designation applies to either external places or merge places or both.  The restriction does not apply to the home network, but to the external system or the away network, as applicable.  This captures the notion that a place participates in the logic of its home network, which often means supporting both input and output arcs, but should generally play only one role when accessed by an external system or away network.      
 
-For access by an external system, an input-only place is an entry point, which the external system will mark to initiate Petri net processing.  An output-only place is an exit point, to which the external system will listen for updates.  
+The example above illustrates the meaning of the input-only and output-only designation for external places:
+* input-only:  the external place will only accept requests to update its marking (and will reject requests to listen for marking updates).
+* output-only:  the external place will only accept requests to listen for marking updates (and will reject requests to update its marking).
 
-For the merge case, input-only and output-only are implemented through an "arc constraint" maintained by the place status, which controls what kind of arcs a place will accept, when it is accessed outside of its home Petri net.    A place with an input-only arc constraint will only accept an inbound arc, and a place with an output-only arc constraint will only accept an outbound arc.  
+For merge places, input-only and output-only are implemented through an "arc constraint" maintained by the place status, which controls what kind of arcs a place will accept, when it is accessed outside of its home Petri net:
+* input-only: the away place will only accept an inbound arc.  (Inbound and outbound are defined from the perspective of the transition; e.g., an inbound arc runs from the place to the transition.)
+* output-only: the away place will only accept an outbound arc.  
 
-* Merge input:  away place accepts only inbound arcs
-* Merge output:   away place accepts only outbound arcs
-* External input:  home place receives the marking
-* External output:  home place generates the marking
-* External input, merge:  home place receives the marking, away place accepts only inbound arcs
-* External output, merge:  home place generates the marking, away place accepts only outbound arcs 
+Finally, for places that are both external and merge places, the restrictions are combined:
+* input-only:  the external place will only accept marking requests, and its away place will only accept inbound arcs.
+* output-only:  the external place will only accept listening requests, and its away place will only accept outbound arcs. 
 
+If neither input-only nor output-only are designated, the away place will accept any arc, or external systems may both listen and mark the external place.  There may be times when this is necessary, but it should probably be discouraged.  
 
-If neither input-only nor output-only are flagged, the place will accept any arc.  There may be times when this is necessary, but it should probably be discouraged.  
-
-arc constraints
 #### External transitions
+
+The second way that external systems may integrate with Petri net processing is through the use of an "external transition."  Use of an external transition begins by adding 
 * so far, interface among PNs w/in same IH.  
 * interfaces to / from external systems:  two approches 
 * External places 
