@@ -18,13 +18,4 @@ The design described below, is largely based on work by researchers and graduate
 
 [[Execution outside GUI]]
 
-### Questions and next steps
-
-* recursion:  add limits to recursion? 
-* ids vs. names
-*component reuse
-* multi-threading
-* FQN vs. minimally unique names for EPN
-* gui thoughts
-* xml / pnml 
-* currently listening does not include consuming. 
+[[Questions and next steps]]
