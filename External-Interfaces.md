@@ -1,3 +1,5 @@
+[back](https://github.com/sjdayday/PIPECore/wiki)
+
 ### External Interfaces
 
 So far, we've talked about how to make multiple Petri nets talk to one another in the same include hierarchy, through merge places.  Next, we talk about how a Petri net can interface to an external system.  Two mechanisms are proposed.  First, another system can listen for changes in the marking of a given place, or can request an update to the marking of a place.  Second, a type of transition can be configured, which when fired, passes control to an external system for processing, prior to marking the outbound places of the transition.  In some cases, these two mechanisms are equivalent.  
