@@ -79,7 +79,7 @@ Both mechanisms can be used to accomplish the same functional processing.  An ex
 [[images/compare1.png]]
 
 Alternatively, an external system may be configured to execute as an external transition, being passed a current context at the time of execution.
-[[images/compare1.png]]
+[[images/compare2.png]]
 
 Given appropriate Petri net structures, both mechanisms can control what happens between the marking of the inputs to the external system and its outputs.  From a Petri net analysis perspective, however, the external transition approach makes explicit the connection between the two places, where the approach of using external places leaves this connection implicit.  Choice of approach will depend on the application design and modeling objectives.    
 
