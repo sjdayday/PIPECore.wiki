@@ -48,6 +48,8 @@ Finally, for places that are both external and merge places, the restrictions ar
 * input-only:  the external place will only accept marking requests, and its away place will only accept inbound arcs.
 * output-only:  the external place will only accept listening requests, and its away place will only accept outbound arcs. 
 
+The example shows that the home place is , as well as
+
 If neither input-only nor output-only are designated, the away place will accept any arc, or external systems may both listen and mark the external place.  There may be times when this is necessary, but it should probably be discouraged.  
 
 #### External transitions
