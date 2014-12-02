@@ -37,10 +37,10 @@ For merge places, input-only and output-only are implemented through an "arc con
 * input-only: the away place will only accept an inbound arc.  (Inbound and outbound are defined from the perspective of the transition; e.g., an inbound arc runs from the place to the transition.)
 * output-only: the away place will only accept an outbound arc.  
 
-In this example, the top shows an output-only away place, with an outbound arc, and its corresponding output-only home place.  Below it is an input-only example.
+In this example, the top shows an input-only away place, with an inbound arc, and its corresponding input-only home place.  Below it is an output-only example.
 [[images/only1.png]]
 
-After merging, the executable Petri net shows the outbound arc connecting directly to the output-only home place, and similarly for the input-only home place. 
+After merging, the executable Petri net shows the inbound arc connecting directly to the input-only home place, and similarly for the output-only home place. 
 [[images/only2.png]]
 
 
@@ -48,7 +48,11 @@ Finally, for places that are both external and merge places, the restrictions ar
 * input-only:  the external place will only accept marking requests, and its away place will only accept inbound arcs.
 * output-only:  the external place will only accept listening requests, and its away place will only accept outbound arcs. 
 
-The example shows that the home place is , as well as
+The example shows that the home place accepts marking requests, and the away place has an inbound arc.  Below, the home place accepts listening requests, and the away place has an outbound arc.  
+[[images/only3.png]]
+
+After merging into the executable Petri net, the away places drop out, which is why they were not depicted as external -- the external system has no knowledge of their existence.
+[[images/only4.png]]
 
 If neither input-only nor output-only are designated, the away place will accept any arc, or external systems may both listen and mark the external place.  There may be times when this is necessary, but it should probably be discouraged.  
 
