@@ -47,7 +47,7 @@ Each component Id in the executable Petri net is prefixed with the fully-qualifi
 * a.b.c.P0 :  P0 from petriNet.xml (include "a.b.c")
 * a.bb.P0 : P0 from petriNet.xml (include "a.bb")
 
-This convention can be cumbersome in large hierarchies, so for some purposes the name is reduced to the minimum necessary to ensure uniqueness, generally just the include name.  In the example above, each of the names is unique, so "c" can be used in place of "a.b.c".  However, the same name can be re-used at multiple levels of a hierarchy.  When that is the case, the include closest to the root uses its the minimally unique name, and the minimally unique name for the lower level is the path down from the conflicting name: 
+This convention can be cumbersome in large hierarchies, so for some purposes the name is reduced to the minimum necessary to ensure uniqueness, generally just the include name.  In the example above, each of the names is unique, so "c" can be used in place of "a.b.c".  However, the same name can be re-used at multiple levels of a hierarchy.  When that is the case, the include closest to the root uses its name as the minimally unique name, and the minimally unique name for the lower level is the path down from the conflicting name: 
 
 * include "a", FQN: "a", unique name: "a"
   * include "b", FQN: "a.b", unique name: "b"
