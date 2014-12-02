@@ -1,4 +1,4 @@
-
+[back](https://github.com/sjdayday/PIPECore/wiki)
 
 ### Execution outside the GUI
 
@@ -13,3 +13,4 @@ The following services are only available through the Runner API, not through co
 Program clients may listen for global events, including execution start and completion, and each "firing" -- the round (step) that has just completed, the transition that fired, and the prior and resulting marking of the executable Petri net. 
 
 Program clients may also listen for token changes to places that have External interface status.  Clients may also request that External places be marked.  Finally, clients may provide a context for external transitions. 
+
