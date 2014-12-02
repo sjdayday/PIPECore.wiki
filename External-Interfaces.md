@@ -73,13 +73,14 @@ The transition's "fire" method is invoked, passing control to the client class f
 Upon completion of the fire method, control returns to the executable Petri net, and the output place(s) of the transition are marked.  
 [[images/transition5.png]]
 
+#### Comparison of external places and external transitions
 
+Both mechanisms can be used to accomplish the same functional processing.  An external system may listen for updates to an external place, then perform appropriate processing, and signal completion by marking another external place. 
+[[images/compare1.png]]
 
-* so far, interface among PNs w/in same IH.  
-* interfaces to / from external systems:  two approches 
-* External places 
-* start by adding a place to home net
-  image
-* 
+Alternatively, an external system may be configured to execute as an external transition, being passed a current context at the time of execution.
+[[images/compare1.png]]
+
+Given appropriate Petri net structures, both mechanisms can control what happens between the marking of the inputs to the external system and its outputs.  From a Petri net analysis perspective, however, the external transition approach makes explicit the connection between the two places, where the approach of using external places leaves this connection implicit.  Choice of approach will depend on the application design and modeling objectives.    
 
 [Continue to Execution outside the GUI](https://github.com/sjdayday/PIPECore/wiki/Execution-outside-GUI)
