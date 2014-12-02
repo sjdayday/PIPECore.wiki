@@ -1,4 +1,5 @@
-[back](https://github.com/sjdayday/PIPECore/wiki)
+[home](https://github.com/sjdayday/PIPECore/wiki) or
+[back](https://github.com/sjdayday/PIPECore/wiki/External-Interfaces)
 
 ### Execution outside the GUI
 
@@ -14,3 +15,5 @@ Program clients may listen for global events, including execution start and comp
 
 Program clients may also listen for token changes to places that have External interface status.  Clients may also request that External places be marked.  Finally, clients may provide a context for external transitions. 
 
+
+[Continue to Questions and next steps](https://github.com/sjdayday/PIPECore/wiki/Questions-and-next-steps)
