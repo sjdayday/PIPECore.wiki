@@ -54,11 +54,27 @@ The example shows that the home place accepts marking requests, and the away pla
 After merging into the executable Petri net, the away places drop out, which is why they were not depicted as external -- the external system has no knowledge of their existence.
 [[images/only4.png]]
 
-If neither input-only nor output-only are designated, the away place will accept any arc, or external systems may both listen and mark the external place.  There may be times when this is necessary, but it should probably be discouraged.  
+If neither input-only nor output-only are designated, the away place will accept any arc, or external systems may both listen and mark the external place.  There may be times when this is necessary, but to limit confusion and race conditions, it should be discouraged.  
 
 #### External transitions
 
-The second way that external systems may integrate with Petri net processing is through the use of an "external transition."  Use of an external transition begins by adding 
+The second way that external systems may integrate with Petri net processing is through the use of an "external transition."  An external transition is added to the Petri net, and specifies a client class that implements the ExternalTransition interface.  
+[[images/transition1.png]]
+
+Optionally, the client may provide a context object to the runner, to be passed to the transition's client class.
+[[images/transition2.png]]
+
+The input place(s) to the transition are marked, enabling it.
+[[images/transition3.png]]
+
+The transition's "fire" method is invoked, passing control to the client class for whatever processing is appropriate.  In addition to the context, the transition also has access to the executable Petri net.    
+[[images/transition4.png]]
+
+Upon completion of the fire method, control returns to the executable Petri net, and the output place(s) of the transition are marked.  
+[[images/transition5.png]]
+
+
+
 * so far, interface among PNs w/in same IH.  
 * interfaces to / from external systems:  two approches 
 * External places 
