@@ -37,6 +37,13 @@ For merge places, input-only and output-only are implemented through an "arc con
 * input-only: the away place will only accept an inbound arc.  (Inbound and outbound are defined from the perspective of the transition; e.g., an inbound arc runs from the place to the transition.)
 * output-only: the away place will only accept an outbound arc.  
 
+In this example, the top shows an output-only away place, with an outbound arc, and its corresponding output-only home place.  Below it is an input-only example.
+[[images/only1.png]]
+
+After merging, the executable Petri net shows the outbound arc connecting directly to the output-only home place, and similarly for the input-only home place. 
+[[images/only2.png]]
+
+
 Finally, for places that are both external and merge places, the restrictions are combined:
 * input-only:  the external place will only accept marking requests, and its away place will only accept inbound arcs.
 * output-only:  the external place will only accept listening requests, and its away place will only accept outbound arcs. 
