@@ -127,6 +127,14 @@ For access by an external system, an input-only place is an entry point, which t
 
 For the merge case, input-only and output-only are implemented through an "arc constraint" maintained by the place status, which controls what kind of arcs a place will accept, when it is accessed outside of its home Petri net.    A place with an input-only arc constraint will only accept an inbound arc, and a place with an output-only arc constraint will only accept an outbound arc.  
 
+* Merge input:  away place accepts only inbound arcs
+* Merge output:   away place accepts only outbound arcs
+* External input:  home place receives the marking
+* External output:  home place generates the marking
+* External input, merge:  home place receives the marking, away place accepts only inbound arcs
+* External output, merge:  home place generates the marking, away place accepts only outbound arcs 
+
+
 If neither input-only nor output-only are flagged, the place will accept any arc.  There may be times when this is necessary, but it should probably be discouraged.  
 
 arc constraints
