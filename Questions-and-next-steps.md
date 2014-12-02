@@ -10,9 +10,7 @@ For the most part, the design described above has been implemented in the curren
 * The current implementation does not allow Petri nets to call themselves recursively through the include hierarchy.  Is this too restrictive?  Perhaps recursion could be allowed with an explicit limit on the depth.  
 * PIPECore rarely distinguishes between id and name fields for Petri net components.  Is this for simplicity, or a deliberate decision?  The ICSI modifications to PIPE allowed the name field to be used to give more meaning to components.  
 * The current Runner implementation is single-threaded.  It would probably be useful in the future to have a "PIPEServer" project that enables multiple clients to interact with single or multiple Petri nets.
-* 
-*component reuse
-* FQN vs. minimally unique names for EPN
-* gui thoughts
-* xml / pnml 
-* currently listening does not include consuming. 
+* The current implementation of Runner only allows a client to "read" the tokens in a place, not to "read and consume" the tokens.  That seems like a nice feature to have; perhaps it's a "must-have"?  
+* The include hierarchy concept seems a reasonable step on the path to enabling Petri nets to be treated as components, available for reuse in multiple contexts.  But for component reuse to actually be feasible, some sort of version control would be required, and some mechanism for central storage of versioned components.  
+* I haven't spent any time working out the details of what would be needed to make these capabilities available in a clear and simple way through the GUI.  I have a few high-level thoughts on the GUI, some of which I introduced above, but a great deal needs to be done. 
+* The executable Petri net uses fully-qualified names exclusively, whereas the interface mechanism relies on minimally-unique names.  It seems like it would be less verbose to convert executable Petri net to use minimally-unique names as well. 
