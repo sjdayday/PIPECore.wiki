@@ -10,7 +10,10 @@ This assumes you are familiar with git, but may not have retrieved a pull reques
   fetch = +refs/pull/\*/head:refs/remotes/origin/pr/\* 
 </pre>
 1. cd ..
-1. git fetch origin  (among other responses, you should see a line:   "* [new ref]    refs/pull/7/head -> origin/pr/7")
+1. git fetch origin      # among other responses, you should see a line:   
+<pre>
+* [new ref]    refs/pull/7/head -> origin/pr/7
+</pre>
 1. git checkout pr/7
  
 The config file, after you edit it, should look something like this:
