@@ -34,7 +34,7 @@ The config file, after you edit it, should look something like this:
 
 Once you have checked out pr/7, there will be an additional section:
 
-</pre>
+<pre>
 [core]
         repositoryformatversion = 0
         filemode = true
