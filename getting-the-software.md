@@ -49,7 +49,7 @@ Once you have checked out pr/7, there will be an additional section:
 [branch "master"]
         remote = origin
         merge = refs/heads/master
-[branch "pr/7"]
+<strong>[branch "pr/7"]
         remote = origin
-        merge = refs/heads/pr/7
+        merge = refs/heads/pr/7</strong>
 </pre>
