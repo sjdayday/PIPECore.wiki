@@ -31,3 +31,25 @@ The config file, after you edit it, should look something like this:
         remote = origin
         merge = refs/heads/master
 </pre>
+
+Once you have checked out pr/7, there will be an additional section:
+
+</pre>
+[core]
+        repositoryformatversion = 0
+        filemode = true
+        bare = false
+        logallrefupdates = true
+        ignorecase = true
+        precomposeunicode = true
+[remote "origin"]
+        url = https://github.com/sarahtattersall/PIPECore.git
+        fetch = +refs/heads/*:refs/remotes/origin/*
+        fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
+[branch "master"]
+        remote = origin
+        merge = refs/heads/master
+[branch "pr/7"]
+        remote = origin
+        merge = refs/heads/pr/7
+</pre>
