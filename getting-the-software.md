@@ -26,7 +26,7 @@ The config file, after you edit it, should look something like this:
 [remote "origin"]
         url = https://github.com/sarahtattersall/PIPECore.git
         fetch = +refs/heads/*:refs/remotes/origin/*
-        <em>fetch = +refs/pull/*/head:refs/remotes/origin/pr/*</em>
+        <strong>fetch = +refs/pull/*/head:refs/remotes/origin/pr/*</strong>
 [branch "master"]
         remote = origin
         merge = refs/heads/master
