@@ -13,7 +13,7 @@ This assumes you are familiar with git, but may not have retrieved a pull reques
 1. git fetch origin      
 Among other responses, you should see a line:   
 <pre>
-  * \[new ref\]    refs/pull/7/head -> origin/pr/7
+  \* \[new ref\]    refs/pull/7/head -> origin/pr/7
 </pre>
 1. git checkout pr/7
  
