@@ -5,7 +5,7 @@ This assumes you are familiar with git, but may not have retrieved a pull reques
 1. edit file "config", using your editor of choice
 1. Under the section for remote "origin", add this line and save the file:   
 <pre>  
-  fetch = +refs/pull/*/head:refs/remotes/origin/pr/* 
+  fetch = +refs/pull/\*/head:refs/remotes/origin/pr/\* 
 </pre>
 1. cd ..
 1. git fetch origin  (among other responses, you should see a line:   "* [new ref]    refs/pull/7/head -> origin/pr/7")
