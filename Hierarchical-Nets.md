@@ -15,7 +15,7 @@ The proposed approach to composing a large Petri net from multiple smaller nets 
       <include name="bb" netLocation="/xml/petriNet.xml"/>
   </include>
 ```   
-In this example, the top-level (or root) include is named "a", and the Petri net at that level is gspn1.xml.  The child level under "a" has two includes, "b" and "bb".  Include "b" has one child, "c".  
+In this example, the top-level (or root) include is named "a", and the Petri net at that level is gspn1.xml.  The child level under "a" has two includes, "b" and "bb".  Include "b" has one child, "c".  The parent of "b" and "bb" is "a"; the parent of "c" is "b".  
 
 The example shows the same Petri net, "petriNet.xml", included in two different places in the hierarchy, with different names.  The include name functions like a variable name, enabling the same code to be used for multiple functions.  If one were modeling an animal, for example, a Petri net that models a leg might be included multiple times, with names "left-front", "right-rear", etc.  To avoid recursion, the only restriction on including Petri nets is that one net may not include itself.  There is no restriction on using the same include _name_ at different levels in the hierarchy; it's just that a given Petri net may not include itself, directly or indirectly.   
 
